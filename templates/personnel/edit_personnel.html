@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Edit Personnel</h3>
+
+<form method="POST">
+    {% csrf_token %}
+    Name: <input type="text" name="name" value="{{ personnel.name }}"><br><br>
+    Rank: <input type="text" name="military_rank" value="{{ personnel.military_rank }}"><br><br>
+    Branch: <input type="text" name="branch" value="{{ personnel.branch }}"><br><br>
+    Date of Joining:
+    <input type="date" name="date_of_joining"
+           value="{{ personnel.date_of_joining|date:'Y-m-d' }}"><br><br>
+    Status: <input type="text" name="status" value="{{ personnel.status }}"><br><br>
+    <button type="submit">Update</button>
+</form>
+{% endblock %}

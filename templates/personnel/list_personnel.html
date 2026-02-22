@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Personnel List</h3>
+
+<table border="1">
+<tr>
+    <th>Name</th>
+    <th>Rank</th>
+    <th>Branch</th>
+    <th>Status</th>
+    <th>Actions</th>
+</tr>
+
+{% for p in personnel %}
+<tr>
+    <td>{{ p.name }}</td>
+    <td>{{ p.military_rank }}</td>
+    <td>{{ p.branch }}</td>
+    <td>{{ p.status }}</td>
+    <td>
+       <a href="{% url 'personnel_detail' p.pk %}">View More</a>|
+        <a href="{% url 'edit_personnel' p.personnel_id %}">Edit</a> |
+        <a href="{% url 'delete_personnel' p.personnel_id %}"
+        onclick="return confirmDelete();">Delete</a>
+
+    </td>
+</tr>
+{% endfor %}
+</table>
+<a href="{% url 'add_personnel' %}">Add New Personnel</a>
+{% endblock %}

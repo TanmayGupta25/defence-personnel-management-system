@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Personnel Details</title>
+    <style>
+        /* ---------- PAGE BACKGROUND ---------- */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #2f3e2e;
+            /* Army green */
+            margin: 0;
+            padding: 20px;
+            color: #ffffff;
+        }
+    
+        /* ---------- MAIN CONTAINER ---------- */
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background-color: #364a36;
+            /* Slightly lighter green */
+            padding: 30px;
+            border-radius: 8px;
+        }
+    
+        /* ---------- HEADINGS ---------- */
+        h2,
+        h3 {
+            color: #f5deb3;
+            /* Khaki */
+            margin-bottom: 15px;
+        }
+    
+        .section {
+            margin-bottom: 35px;
+        }
+    
+        /* ---------- TABLES (ARMY STYLE) ---------- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+    
+        table th {
+            background-color: #4b5f3f;
+            /* Dark olive */
+            color: #ffffff;
+            padding: 12px;
+            border: 1px solid #c3b091;
+            /* Khaki border */
+            width: 30%;
+            text-align: left;
+        }
+    
+        table td {
+            background-color: #3e543e;
+            color: #ffffff;
+            padding: 12px;
+            border: 1px solid #c3b091;
+            /* Khaki border */
+        }
+    
+        table tr:nth-child(even) td {
+            background-color: #445c44;
+        }
+    
+        /* ---------- BACK LINK ---------- */
+        .back-section {
+            margin-top: 30px;
+            padding-bottom: 30px;
+        }
+    
+        .back-link {
+            text-decoration: none;
+            color: #f5deb3;
+            font-weight: bold;
+        }
+    
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    
+        button {
+            background-color: #4b5f3f;
+            color: white;
+            padding: 10px 18px;
+            border: 1px solid #c3b091;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    
+        button:hover {
+            background-color: #5f7752;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Personnel Profile</h2>
+
+        <!-- SECTION 1: BASIC DETAILS -->
+        <div class="section">
+            <h3>Basic Details</h3>
+            <table class="detail-table">
+                <tr>
+                    <th>Name</th>
+                    <td>{{ personnel.name }}</td>
+                </tr>
+                <tr>
+                    <th>Rank</th>
+                    <td>{{ personnel.military_rank }}</td>
+                </tr>
+                <tr>
+                    <th>Branch</th>
+                    <td>{{ personnel.branch }}</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- SECTION 2: SERVICE & CURRENT POSTING -->
+        <div class="section">
+            <h3>Service & Current Posting</h3>
+
+            <table class="detail-table">
+                <tr>
+                    <th>Date of Joining</th>
+                    <td>{{ personnel.date_of_joining }}</td>
+                </tr>
+                <tr>
+                    <th>Current Status</th>
+                    <td>{{ personnel.status }}</td>
+                </tr>
+                
+                <tr>
+                    <th>Change Status</th>
+                    <td>
+                        <form method="POST" action="{% url 'update_status' personnel.personnel_id %}">
+                            {% csrf_token %}
+                
+                            <select name="status">
+                                <option value="Active">Active</option>
+                                <option value="On Leave">On Leave</option>
+                                <option value="Deployed">Deployed</option>
+                                <option value="Training">Training</option>
+                                <option value="Retired">Retired</option>
+                            </select>
+                
+                            <br><br>
+                            <button type="submit">Update Status</button>
+                        </form>
+                    </td>
+                </tr>
+
+            
+                {% if latest_posting %}
+                <tr>
+                    <th>Unit Name</th>
+                    <td>{{ latest_posting.unit.unit_name }}</td>
+                </tr>
+                <tr>
+                    <th>Location</th>
+                    <td>{{ latest_posting.unit.location }}</td>
+                </tr>
+                <tr>
+                    <th>Command Type</th>
+                    <td>{{ latest_posting.unit.command_type }}</td>
+                </tr>
+                <tr>
+                    <th>Posting Start Date</th>
+                    <td>{{ latest_posting.start_date }}</td>
+                </tr>
+                <tr>
+                    <th>Posting End Date</th>
+                    <td>
+                        {% if latest_posting.end_date %}
+                        {{ latest_posting.end_date }}
+                        {% else %}
+                        Currently Posted
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="2">No posting information available.</td>
+                </tr>
+                {% endif %}
+            </table>
+        </div>
+
+        <!-- SECTION 3: POSTING HISTORY -->
+        <div class="section">
+            <h3>Posting History</h3>
+
+            {% if postings %}
+            <table>
+                <tr>
+                    <th>Unit</th>
+                    <th>Location</th>
+                    <th>Command</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                </tr>
+
+                {% for post in postings %}
+                <tr>
+                    <td>{{ post.unit.unit_name }}</td>
+                    <td>{{ post.unit.location }}</td>
+                    <td>{{ post.unit.command_type }}</td>
+                    <td>{{ post.start_date }}</td>
+                    <td>
+                        {% if post.end_date %}
+                        {{ post.end_date }}
+                        {% else %}
+                        Currently Posted
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+            <p>No posting history available.</p>
+            {% endif %}
+        </div>
+
+        <a href="{% url 'list_personnel' %}" class="back-link">
+            ← Back to Personnel List
+        </a>
+
+    </div>
+
+</body>
+
+</html>

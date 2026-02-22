@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Defence Personnel Management System</title>
+    <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+</head>
+<body>
+
+<section class="hero-section">
+    <div class="overlay">
+        <div class="hero">
+            <h1>Defence Personnel Management System</h1>
+            <p>
+                A centralized web-based system to manage defence personnel records,
+                unit postings, and service status using modern database technologies.
+            </p>
+
+            <a href="{% url 'list_personnel' %}" class="btn">
+                View Personnel Records
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 🔽 NEW SECTION STARTS HERE -->
+<section class="features">
+    <div class="feature-card">
+        <h3>Personnel Management</h3>
+        <p>
+            Maintain structured records of defence personnel including rank,
+            branch, date of joining, and service status.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Unit & Posting Tracking</h3>
+        <p>
+            Track unit assignments and posting history using relational
+            database design and foreign key relationships.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Centralized Access</h3>
+        <p>
+            Access and manage personnel information through a unified
+            and user-friendly web interface.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Modern Technology Stack</h3>
+        <p>
+            Built using Django, MySQL, MongoDB, and Python as part of a
+            fullstack academic project.
+        </p>
+    </div>
+</section>
+
+</body>
+</html>

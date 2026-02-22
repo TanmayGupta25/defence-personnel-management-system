@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Add Personnel</h3>
+
+<form method="POST">
+    {% csrf_token %}
+    Name: <input type="text" name="name"><br><br>
+    Rank: <input type="text" name="military_rank"><br><br>
+    Branch: <input type="text" name="branch"><br><br>
+    Date of Joining: <input type="date" name="date_of_joining"><br><br>
+    Status: <input type="text" name="status"><br><br>
+    <button type="submit">Add Personnel</button>
+</form>
+{% endblock %}
